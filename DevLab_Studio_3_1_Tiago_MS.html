@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Tiago.MS">
+<meta name="description" content="DevLab Studio — DevLab Studio 3.1 — laboratório interativo de Engenharia de Software.">
+<title>DevLab Studio 3.1 — Tiago.MS</title>
+<style>
+:root{color-scheme:dark;--bg:#080b13;--surface:#101725;--surface2:#151f31;--surface3:#1b2940;--text:#edf3ff;--muted:#9aa9c1;--line:#263750;--blue:#69a7ff;--violet:#a78bfa;--cyan:#56e0d0;--green:#59d7a4;--red:#ff778b;--shadow:0 22px 70px #0006}
+[data-theme=light]{color-scheme:light;--bg:#f3f6fc;--surface:#fff;--surface2:#edf2fa;--surface3:#e4ebf7;--text:#152238;--muted:#65758f;--line:#d9e2ef;--blue:#2563eb;--violet:#7c3aed;--cyan:#089c9a;--green:#07885e;--shadow:0 18px 50px #29436b18}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 10% -10%,#385a9a38,transparent 38%),radial-gradient(ellipse at 90% 20%,#6544a51c,transparent 35%),var(--bg);color:var(--text);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:1440px;margin:auto;min-height:100vh}.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 87%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.topinner{max-width:1440px;margin:auto;padding:13px 26px;display:flex;align-items:center;gap:18px}.brand{display:flex;align-items:center;gap:12px;min-width:230px}.logo{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--violet),var(--blue) 65%,var(--cyan));box-shadow:0 8px 30px #4d8dff55;color:white;font-weight:950;font-size:21px}.brand h1{font-size:17px;line-height:1.2;margin:0;letter-spacing:-.5px}.brand small{color:var(--muted);font-size:11px}.topnav{display:flex;gap:5px;flex:1;overflow:auto}.navbtn,.iconbtn,.btn{border:1px solid transparent;border-radius:10px;background:transparent;color:var(--muted);padding:9px 12px;font-size:12px;font-weight:700;white-space:nowrap;transition:.2s}.navbtn:hover,.iconbtn:hover{background:var(--surface2);color:var(--text)}.navbtn.active{background:var(--surface3);border-color:var(--line);color:var(--text)}.topactions{display:flex;gap:7px}.btn{background:var(--surface2);border-color:var(--line);color:var(--text)}.btn:hover{transform:translateY(-2px);border-color:var(--blue)}.btn.primary{background:linear-gradient(120deg,var(--violet),var(--blue));border:0;color:#fff;box-shadow:0 8px 24px #487eff35}.btn.good{color:var(--green);border-color:color-mix(in srgb,var(--green) 35%,var(--line))}.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:22px;padding:25px 26px}.sidebar{align-self:start;position:sticky;top:88px;background:color-mix(in srgb,var(--surface) 85%,transparent);border:1px solid var(--line);border-radius:17px;padding:15px}.side-title{font-size:10px;color:var(--muted);letter-spacing:1.5px;font-weight:800;margin:8px 9px}.side-link{width:100%;text-align:left;display:flex;align-items:center;gap:10px;padding:10px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:12px;font-weight:650}.side-link:hover,.side-link.active{background:var(--surface3);color:var(--text)}.side-link span:first-child{width:22px;text-align:center}.side-note{margin:17px 6px 3px;padding:12px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:11px}.content{min-width:0}.view{display:none;animation:fadeUp .35s ease both}.view.active{display:block}@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #69a7ff22}50%{box-shadow:0 0 0 9px #69a7ff00}}.hero{padding:28px 30px;border:1px solid var(--line);border-radius:21px;background:linear-gradient(120deg,color-mix(in srgb,var(--surface) 94%,var(--violet)),var(--surface) 58%,color-mix(in srgb,var(--surface) 85%,var(--blue)));position:relative;overflow:hidden;margin-bottom:20px}.hero:after{content:"</>";position:absolute;right:28px;top:2px;font-size:110px;font-weight:900;color:color-mix(in srgb,var(--blue) 10%,transparent);transform:rotate(-12deg);pointer-events:none}.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:2px;font-weight:900}.hero h2{font-size:clamp(25px,4vw,38px);line-height:1.13;letter-spacing:-1.3px;margin:8px 0}.hero p{color:var(--muted);max-width:680px;margin:0}.hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:19px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}.stat,.card,.panel{background:linear-gradient(145deg,var(--surface),color-mix(in srgb,var(--surface2) 50%,var(--surface)));border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.stat{padding:15px}.stat strong{display:block;font-size:21px}.stat span{font-size:11px;color:var(--muted)}.section-title{font-size:20px;letter-spacing:-.5px;margin:0 0 4px}.section-sub{font-size:12px;color:var(--muted);margin:0 0 17px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.card{padding:19px;position:relative;overflow:hidden;transition:.22s;cursor:pointer}.card:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--violet),var(--blue),var(--cyan));transform:scaleX(.35);transform-origin:left;transition:.25s}.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}.card:hover:before{transform:scaleX(1)}.card-icon{font-size:22px}.card h3{font-size:15px;margin:8px 0 4px}.card p{font-size:12px;color:var(--muted);margin:0}.tag{display:inline-block;margin-top:12px;color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:.7px}.panel{padding:21px;margin-bottom:16px}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.tabs{display:flex;gap:5px;flex-wrap:wrap}.tab{border:1px solid var(--line);border-radius:9px;background:var(--surface2);color:var(--muted);padding:8px 11px;font-size:11px;font-weight:750}.tab.active{background:var(--blue);border-color:var(--blue);color:white}.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}.window{border:1px solid #2b3a54;border-radius:13px;overflow:hidden;background:#080d17;min-width:0}.winhead{display:flex;align-items:center;gap:7px;padding:10px 12px;background:#131d2d;color:#b7c5da;font:11px ui-monospace,monospace}.dot{width:8px;height:8px;border-radius:50%;background:#fb7185}.dot:nth-child(2){background:#fbbf24}.dot:nth-child(3){background:#34d399}.editor{width:100%;min-height:270px;resize:vertical;border:0;outline:0;padding:15px;background:#080d17;color:#c4d5ff;font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}.terminal{min-height:270px;max-height:380px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:15px;background:#080d17;color:#76e6b7;font:12px/1.7 ui-monospace,monospace}.muted{color:var(--muted)}.small{font-size:11px}.callout{padding:12px 14px;border:1px solid color-mix(in srgb,var(--blue) 30%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--blue) 8%,var(--surface));color:var(--muted);font-size:12px;margin:13px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.explain-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px}.lesson{padding:17px;border:1px solid var(--line);border-radius:13px;background:var(--surface2)}.lesson h3{font-size:14px;margin:0 0 7px}.lesson p,.lesson li{font-size:12px;color:var(--muted)}.lesson ul{padding-left:18px}.code-inline{font:11px ui-monospace,monospace;background:var(--surface3);padding:2px 5px;border-radius:5px;color:var(--cyan)}.interactive{border:1px solid var(--line);border-radius:13px;padding:16px;background:var(--surface2)}.interactive label{font-size:11px;color:var(--muted);display:block;margin-bottom:6px}.interactive input[type=range]{width:100%;accent-color:var(--blue)}.interactive select,.interactive input[type=text]{width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text)}.result{margin-top:10px;padding:12px;border-radius:10px;background:var(--surface3);font:12px ui-monospace,monospace;white-space:pre-wrap}.diagram{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0}.node{padding:10px 13px;border:1px solid color-mix(in srgb,var(--blue) 45%,var(--line));background:color-mix(in srgb,var(--blue) 12%,var(--surface));border-radius:10px;font-size:11px;font-weight:750}.arrow{color:var(--cyan);font-weight:900}.steps{display:grid;gap:9px}.step{display:grid;grid-template-columns:32px 1fr;gap:10px;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--surface2)}.step b{color:var(--cyan)}.step strong{font-size:12px}.step p{font-size:11px;color:var(--muted);margin:3px 0 0}.neuron{display:flex;justify-content:space-around;gap:7px;padding:10px}.layer{display:grid;gap:9px;justify-items:center}.neuron-dot{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--blue);background:#19365a;color:#dceaff;font-size:10px;animation:pulse 2s infinite}.bar{height:9px;background:var(--surface3);border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;width:40%;background:linear-gradient(90deg,var(--violet),var(--cyan));transition:width .2s}.footer{margin:25px 0 0;padding:18px 5px 10px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:11px}.signature{color:var(--text);font-weight:850;letter-spacing:.4px}.signature-mark{display:inline-flex;align-items:center;gap:7px}.signature-mark:before{content:"✦";color:var(--cyan)}.modal{display:none;position:fixed;inset:0;z-index:50;background:#02050bc9;backdrop-filter:blur(8px);padding:18px;align-items:center;justify-content:center}.modal.open{display:flex}.modal:focus{outline:none}.modalbox{width:min(780px,100%);max-height:90vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.modalhead{display:flex;justify-content:space-between;align-items:center;padding:15px 18px;border-bottom:1px solid var(--line)}.modalbody{padding:20px}.close{border:0;border-radius:9px;background:var(--surface2);color:var(--text);padding:7px 11px}.toast{position:fixed;right:20px;bottom:20px;background:var(--surface3);border:1px solid var(--line);padding:11px 15px;border-radius:11px;box-shadow:var(--shadow);font-size:12px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:80}.toast.show{opacity:1;transform:none}.progress{height:4px;background:var(--surface3);border-radius:8px;overflow:hidden;margin-top:10px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--cyan));transition:width .4s}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;gap:5px;overflow:auto;padding:8px}.side-title,.side-note{display:none}.side-link{width:auto;white-space:nowrap}.topinner{flex-wrap:wrap}.brand{min-width:0}.topnav{order:3;flex-basis:100%}.topactions{margin-left:auto}}
+@media(max-width:650px){.topinner{padding:10px 13px}.layout{padding:15px 13px}.cards,.split,.explain-grid{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:17px}.hero{padding:21px 18px}.hero:after{font-size:70px;right:8px;top:8px}.panel{padding:15px}.footer{align-items:flex-start;flex-direction:column}.navbtn{padding:8px 10px}.editor{min-height:230px}.terminal{min-height:180px}}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body data-theme="dark">
+<div class="app">
+<header class="topbar"><div class="topinner">
+ <div class="brand"><div class="logo">D</div><div><h1>DevLab Studio <span style="color:var(--cyan)">3.1</span></h1><small>Engenharia de Software · laboratório interativo</small></div></div>
+ <nav class="topnav" aria-label="Navegação principal">
+  <button class="navbtn active" data-view="home">Visão geral</button><button class="navbtn" data-view="architecture">Arquitetura</button><button class="navbtn" data-view="playground">Playground</button><button class="navbtn" data-view="responsive">Responsividade</button><button class="navbtn" data-view="boot">Boot & UEFI</button><button class="navbtn" data-view="ai">Inteligência artificial</button>
+ </nav><div class="topactions"><button class="iconbtn" id="themeBtn" title="Alternar tema">☼ Tema</button><button class="iconbtn" id="aboutBtn">Sobre</button></div>
+</div></header>
+<div class="layout">
+<aside class="sidebar">
+ <div class="side-title">WORKSPACE</div>
+ <button class="side-link active" data-view="home"><span>⌂</span> Início</button>
+ <button class="side-link" data-view="architecture"><span>◈</span> Arquitetura & SOLID</button>
+ <button class="side-link" data-view="playground"><span>⌘</span> Code Playground</button>
+ <button class="side-link" data-view="responsive"><span>▣</span> Design responsivo</button>
+ <button class="side-link" data-view="boot"><span>⚙</span> BIOS / Bootloader</button>
+ <button class="side-link" data-view="ai"><span>◎</span> Laboratório de IA</button>
+ <div class="side-note"><b style="color:var(--cyan)">Dica de estudo</b><br>Explore os controles, altere os valores e observe como o resultado muda. Aprender fazendo fixa melhor os conceitos.</div>
+</aside>
+<main class="content">
+<section class="view active" id="home">
+ <div class="hero"><div class="eyebrow">DEVLAB STUDIO 3.1 · VERSÃO DE TESTES</div><h2>Transforme conceitos em<br><span style="background:linear-gradient(90deg,var(--violet),var(--blue),var(--cyan));background-clip:text;color:transparent">experimentos reais.</span></h2><p>Um laboratório visual para estudar fundamentos de software, arquitetura, algoritmos, interfaces responsivas e inteligência artificial — com exemplos que você pode alterar. Esta edição está preparada para testes e apresentação de portfólio.</p><div class="hero-actions"><button class="btn primary" data-go="architecture">Explorar conteúdos →</button><button class="btn" data-go="playground">Abrir playground</button></div></div>
+ <div class="stats"><div class="stat"><strong>06</strong><span>áreas de estudo</span></div><div class="stat"><strong>100%</strong><span>interativo no navegador</span></div><div class="stat"><strong>∞</strong><span>possibilidades de teste</span></div></div>
+ <h2 class="section-title">Continue explorando</h2><p class="section-sub">Escolha um laboratório para começar.</p>
+ <div class="cards">
+  <article class="card" data-go="architecture"><div class="card-icon">🏗️</div><h3>Arquitetura & SOLID</h3><p>Entenda responsabilidades, dependências e organização de projetos com exemplos práticos.</p><span class="tag">FUNDAMENTOS · 4 AULAS</span></article>
+  <article class="card" data-go="playground"><div class="card-icon">⌨️</div><h3>Code Playground</h3><p>Edite e execute JavaScript em ambiente isolado. Compare exemplos de outras linguagens.</p><span class="tag">PRÁTICA · EDITOR + TERMINAL</span></article>
+  <article class="card" data-go="responsive"><div class="card-icon">📱</div><h3>Responsividade</h3><p>Altere a largura de uma tela simulada e veja um layout mudar entre desktop, tablet e celular.</p><span class="tag">FRONT-END · SIMULADOR</span></article>
+  <article class="card" data-go="boot"><div class="card-icon">⚡</div><h3>BIOS, UEFI & Bootloader</h3><p>Visualize as etapas que acontecem desde ligar o computador até carregar o sistema.</p><span class="tag">SISTEMAS · FLUXO INTERATIVO</span></article>
+  <article class="card" data-go="ai"><div class="card-icon">🧠</div><h3>Inteligência artificial</h3><p>Experimente função de ativação, pesos e uma pequena simulação de aprendizado.</p><span class="tag">IA · SANDBOX DIDÁTICO</span></article>
+  <article class="card" data-go="architecture"><div class="card-icon">🧩</div><h3>Algoritmos e lógica</h3><p>Veja como uma busca percorre uma estrutura de dados e acompanha as etapas.</p><span class="tag">LÓGICA · PASSO A PASSO</span></article>
+ </div>
+</section>
+<section class="view" id="architecture">
+ <div class="panel"><div class="eyebrow">01 / FUNDAMENTOS</div><h2 class="section-title">Arquitetura de software</h2><p class="section-sub">Conceitos explicados com cenários, exemplos e pequenos experimentos.</p>
+ <div class="tabs" id="archTabs"><button class="tab active" data-lesson="solid">SOLID</button><button class="tab" data-lesson="clean">Clean Architecture</button><button class="tab" data-lesson="algorithm">Busca binária</button><button class="tab" data-lesson="cicd">CI/CD</button></div>
+ <div id="lessonContent" style="margin-top:16px"></div></div>
+</section>
+<section class="view" id="playground">
+ <div class="panel"><div class="eyebrow">02 / MÃO NA MASSA</div><h2 class="section-title">Code Playground</h2><p class="section-sub">Escolha um exemplo, modifique o código e execute. O JavaScript roda de verdade em um iframe com sandbox.</p>
+ <div class="toolbar"><div class="tabs" id="languages"></div><span style="flex:1"></span><span class="small muted" id="fileName">main.js</span></div>
+ <div class="split"><div><div class="window"><div class="winhead"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span id="editorTitle">main.js</span></div><textarea class="editor" id="code" spellcheck="false" aria-label="Editor de código"></textarea></div><div class="actions"><button class="btn primary" id="runCode">▶ Executar</button><button class="btn" id="resetCode">Restaurar</button><button class="btn" id="copyCode">Copiar</button></div></div>
+ <div><div class="window"><div class="winhead"><i class="dot"></i><i class="dot"></i><i class="dot"></i> terminal — saída</div><pre class="terminal" id="output" role="status" aria-live="polite" aria-atomic="true">Pronto para executar.</pre></div><button class="btn" style="margin-top:10px" id="clearOutput">Limpar terminal</button></div></div>
+ <div class="callout">Segurança: o JavaScript roda em um Web Worker criado dentro de um iframe sandbox, sem acesso ao DOM da página e com bloqueio de conexões de rede pela política de segurança. O limite de 2,5 s permite interromper execuções demoradas. Ainda assim, não execute código desconhecido como se este fosse um ambiente de segurança profissional. Python, Java, C++, SQL e TypeScript são exemplos de estudo; não há compiladores ou runtimes dessas linguagens neste arquivo.</div>
+ </div>
+</section>
+<section class="view" id="responsive">
+ <div class="panel"><div class="eyebrow">03 / INTERFACES</div><h2 class="section-title">Laboratório de responsividade</h2><p class="section-sub">Mude a largura e observe os breakpoints. É uma simulação visual de como um layout pode se adaptar.</p>
+ <div class="interactive"><label for="widthRange">Largura da viewport: <b id="widthLabel">1024 px</b></label><input id="widthRange" type="range" min="320" max="1200" value="1024" step="1"><div class="progress"><i id="widthProgress"></i></div><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted)"><span>320 px · celular</span><span>768 px · tablet</span><span>1200 px · desktop</span></div></div>
+ <div style="display:flex;justify-content:center;margin:18px 0"><div id="deviceFrame" style="width:min(100%,1024px);border:7px solid #263750;border-radius:17px;padding:10px;background:#0d1522;transition:width .25s;box-shadow:0 15px 45px #0005"><div style="display:flex;justify-content:space-between;color:#dce8ff;font-size:10px;padding:4px 3px 10px"><b>◈ Acme Dashboard</b><span id="previewNav">Início　 Produtos　 Sobre　 Conta</span></div><div id="previewGrid" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><div class="previewCard">📊<b>Vendas</b><small>R$ 12.450</small></div><div class="previewCard">👥<b>Clientes</b><small>248 ativos</small></div><div class="previewCard">📦<b>Pedidos</b><small>36 abertos</small></div></div><div style="height:65px;border-radius:9px;background:linear-gradient(90deg,#29436b,#17243a);margin-top:9px;display:grid;place-items:center;color:#a9c9ff;font-size:11px">Área de conteúdo adaptável</div></div></div>
+ <div class="explain-grid"><div class="lesson"><h3 id="breakTitle">Desktop · 3 colunas</h3><p id="breakText">Em telas largas, os cards podem ficar lado a lado e a navegação aparece completa.</p></div><div class="lesson"><h3>Como implementar?</h3><p>Use CSS Grid/Flexbox, unidades flexíveis e media queries. Exemplo:</p><code class="code-inline">@media (max-width: 768px)</code><p>O breakpoint deve ser escolhido quando o conteúdo deixa de caber bem — não apenas por um modelo específico de aparelho.</p></div></div>
+ </div>
+</section>
+<section class="view" id="boot">
+ <div class="panel"><div class="eyebrow">04 / SISTEMAS</div><h2 class="section-title">Do botão Power ao sistema operacional</h2><p class="section-sub">Avance etapa por etapa para entender o processo de inicialização.</p>
+ <div class="steps" id="bootSteps"></div><div class="actions"><button class="btn" id="bootPrev">← Anterior</button><button class="btn primary" id="bootNext">Próxima etapa →</button><button class="btn" id="bootAll">Mostrar todas</button></div><div class="callout" id="bootDetail">Selecione “Próxima etapa” para começar a sequência.</div>
+ <div class="lesson"><h3>BIOS tradicional x UEFI</h3><p><b>BIOS</b> é o firmware legado, com fluxo de inicialização mais antigo. <b>UEFI</b> é o padrão moderno: oferece inicialização mais flexível, suporte a GPT e recursos como Secure Boot (quando habilitado e suportado). O bootloader é o componente que prepara e entrega o controle ao sistema operacional.</p></div>
+ </div>
+</section>
+<section class="view" id="ai">
+ <div class="panel"><div class="eyebrow">05 / MACHINE LEARNING</div><h2 class="section-title">Laboratório de inteligência artificial</h2><p class="section-sub">Explore uma rede neural simplificada e observe como uma função de ativação transforma a entrada.</p>
+ <div class="explain-grid"><div class="lesson"><h3>Rede neural — visão simplificada</h3><p>Uma rede recebe valores, multiplica cada entrada por pesos, soma os resultados e aplica funções de ativação. Durante o treinamento, os pesos são ajustados para reduzir o erro.</p><div class="neuron"><div class="layer"><small class="muted">Entrada</small><i class="neuron-dot">x₁</i><i class="neuron-dot">x₂</i><i class="neuron-dot">x₃</i></div><div class="layer"><small class="muted">Oculta</small><i class="neuron-dot">h₁</i><i class="neuron-dot">h₂</i></div><div class="layer"><small class="muted">Saída</small><i class="neuron-dot">ŷ</i></div></div><p class="small">As conexões e cálculos reais são mais complexos; este desenho é conceitual.</p></div>
+ <div class="interactive"><label for="activation">Função de ativação</label><select id="activation"><option value="sigmoid">Sigmoid</option><option value="relu">ReLU</option><option value="tanh">Tanh</option></select><label for="inputX" style="margin-top:14px">Valor de entrada x: <b id="inputLabel">1.0</b></label><input id="inputX" type="range" min="-5" max="5" value="1" step=".1"><div class="result" id="activationResult">f(1) = 0.7311</div><p class="small muted" id="activationExplain">Sigmoid comprime qualquer valor para o intervalo entre 0 e 1.</p></div></div>
+ <div class="panel" style="margin-top:16px;background:var(--surface2);box-shadow:none"><h3 style="margin:0 0 5px;font-size:14px">Simulador de treinamento</h3><p class="section-sub">A curva abaixo é uma demonstração didática de redução de erro, não o treinamento de um modelo real.</p><label class="small muted" for="epochs">Épocas simuladas: <b id="epochLabel">20</b></label><input id="epochs" type="range" min="1" max="100" value="20" style="width:100%;accent-color:var(--blue)"><div class="result" id="trainResult">Erro inicial: 1.000 → erro estimado: 0.368</div><div class="bar"><i id="lossBar"></i></div></div>
+ </div>
+</section>
+<footer class="footer"><span>DevLab Studio 3.1 · laboratório educacional independente</span><span class="signature-mark">Desenvolvido por <b class="signature">Tiago.MS</b></span><span class="small">HTML independente · pronto para GitHub Pages</span></footer>
+</main></div></div>
+<div class="modal" id="modal" role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modalTitle"><div class="modalbox"><div class="modalhead"><b id="modalTitle">Sobre o DevLab Studio</b><button class="close" id="closeModal" aria-label="Fechar">✕</button></div><div class="modalbody"><div class="eyebrow">AUTORIA</div><h2 style="margin:5px 0 0">DevLab Studio 3.1</h2><p class="muted">Um ambiente de aprendizagem interativo para explorar conceitos de desenvolvimento e engenharia de software.</p><div class="callout"><b style="color:var(--text)">Desenvolvido por Tiago.MS</b><br>Crédito de autoria incorporado à interface, aos metadados do documento e à identificação do projeto.</div><p class="small muted">Observação técnica: em um arquivo HTML local, nenhum crédito pode ser tornado literalmente impossível de remover. O nome é exibido de forma persistente e registrado nos metadados, mas alguém com acesso ao código-fonte pode alterá-lo. Para comprovação forte de autoria, publique uma versão assinada digitalmente ou mantenha um repositório com histórico verificável.</p></div></div></div>
+<div class="toast" id="toast"></div>
+<style>.previewCard{min-width:0;border-radius:9px;background:#192a43;color:#e5efff;padding:12px 9px;display:flex;flex-direction:column;gap:3px;font-size:16px}.previewCard b{font-size:11px}.previewCard small{font-size:9px;color:#9eb4d3}</style>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function go(id){$$('.view').forEach(v=>v.classList.toggle('active',v.id===id));$$('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'})}
+$$('[data-view]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+function applyTheme(theme){
+  const next = theme === 'light' ? 'light' : 'dark';
+  document.body.dataset.theme = next;
+  $('#themeBtn').textContent = next === 'dark' ? '☼ Tema' : '☾ Tema';
+  try { localStorage.setItem('devlab-theme', next); } catch (_) {}
+}
+try { applyTheme(localStorage.getItem('devlab-theme') || 'dark'); }
+catch (_) { applyTheme('dark'); }
+$('#themeBtn').onclick=()=>applyTheme(document.body.dataset.theme==='dark'?'light':'dark');
+let modalReturnFocus = null;
+function openModal(){
+  modalReturnFocus = document.activeElement;
+  $('#modal').classList.add('open');
+  $('#modal').focus();
+  $('#closeModal').focus();
+}
+function closeModal(){
+  $('#modal').classList.remove('open');
+  if (modalReturnFocus && typeof modalReturnFocus.focus === 'function') modalReturnFocus.focus();
+}
+$('#aboutBtn').onclick=openModal;
+$('#closeModal').onclick=closeModal;
+$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && $('#modal').classList.contains('open')) closeModal();
+});
+const lessons={
+solid:`<div class="explain-grid"><div class="lesson"><h3>O que é SOLID?</h3><p>SOLID reúne cinco princípios de design orientado a objetos que ajudam a reduzir acoplamento e tornar mudanças mais seguras.</p><ul><li><b>S — Responsabilidade única:</b> uma classe deve ter um motivo principal para mudar.</li><li><b>O — Aberto/fechado:</b> permita extensão sem modificar código estável.</li><li><b>L — Substituição de Liskov:</b> tipos derivados devem respeitar o contrato do tipo base.</li><li><b>I — Segregação de interfaces:</b> prefira interfaces pequenas e específicas.</li><li><b>D — Inversão de dependência:</b> dependa de abstrações, não de detalhes concretos.</li></ul><p><b>Exemplo:</b> uma classe Pedido não deveria calcular frete, enviar e-mail e persistir no banco ao mesmo tempo. Separe essas responsabilidades em serviços.</p></div><div class="interactive"><h3>Experimento: responsabilidade única</h3><label for="solidMode">Escolha a organização</label><select id="solidMode"><option value="bad">Classe sobrecarregada (antes)</option><option value="good">Responsabilidades separadas (depois)</option></select><div class="result" id="solidResult"></div><p class="small muted">Observe como a segunda opção permite testar e alterar cada responsabilidade isoladamente.</p></div></div>`,
+clean:`<div class="explain-grid"><div class="lesson"><h3>Clean Architecture</h3><p>Organize o sistema por regras de negócio e mantenha detalhes externos nas bordas. A regra central é a <b>dependência apontar para dentro</b>.</p><ul><li><b>Domain:</b> entidades e regras essenciais.</li><li><b>Application:</b> casos de uso e orquestração.</li><li><b>Infrastructure:</b> banco de dados, APIs e frameworks.</li><li><b>Presentation:</b> telas, controllers e entrada/saída.</li></ul><p>Exemplo: o caso de uso “Criar pedido” depende de uma interface de repositório. A implementação PostgreSQL fica na infraestrutura.</p></div><div class="lesson"><h3>Fluxo de dependências</h3><div class="diagram"><span class="node">Presentation</span><span class="arrow">→</span><span class="node">Application</span><span class="arrow">→</span><span class="node">Domain</span></div><div class="diagram"><span class="node">Infrastructure</span><span class="arrow">implements</span><span class="node">Interfaces</span></div><p>O domínio não precisa conhecer React, PostgreSQL ou qualquer framework.</p></div></div>`,
+algorithm:`<div class="explain-grid"><div class="lesson"><h3>Busca binária</h3><p>Em uma lista <b>ordenada</b>, compare o alvo com o elemento central e descarte metade do intervalo a cada passo.</p><p>Complexidade média e pior caso: <span class="code-inline">O(log n)</span>. Uma busca linear é <span class="code-inline">O(n)</span>.</p><p>Exemplo: procurar 23 em [3, 7, 11, 16, 23, 31, 42].</p></div><div class="interactive"><h3>Teste a busca</h3><label for="target">Número que deseja encontrar</label><input id="target" type="number" value="23"><button class="btn primary" id="searchBtn" style="margin-top:9px">Executar busca</button><div class="result" id="searchResult">Aguardando um valor.</div></div></div>`,
+cicd:`<div class="explain-grid"><div class="lesson"><h3>CI/CD em poucas palavras</h3><p><b>Integração contínua (CI):</b> cada alteração passa por validações automatizadas, como lint, testes e build.</p><p><b>Entrega/implantação contínua (CD):</b> prepara ou publica versões de forma repetível, com controles e ambientes definidos.</p><ul><li>Commit e push.</li><li>Build automatizado.</li><li>Testes unitários e integração.</li><li>Deploy em homologação.</li><li>Aprovação e produção.</li></ul></div><div class="lesson"><h3>Pipeline de exemplo</h3><div class="steps"><div class="step"><b>01</b><div><strong>Git push</strong><p>O desenvolvedor envia uma alteração.</p></div></div><div class="step"><b>02</b><div><strong>Build + testes</strong><p>O pipeline verifica se o projeto está saudável.</p></div></div><div class="step"><b>03</b><div><strong>Deploy</strong><p>Uma versão validada é publicada.</p></div></div></div></div></div>`
+};
+function renderLesson(key){$('#lessonContent').innerHTML=lessons[key];$$('[data-lesson]').forEach(b=>b.classList.toggle('active',b.dataset.lesson===key));if(key==='solid'){const update=()=>$('#solidResult').textContent=$('#solidMode').value==='bad'?'PedidoService\\n├─ validarPedido()\\n├─ calcularFrete()\\n├─ salvarNoBanco()\\n└─ enviarEmail()\\n\\nMuitos motivos para mudar.':'PedidoService → regra do pedido\\nFreteCalculator → cálculo de frete\\nPedidoRepository → persistência\\nEmailNotifier → notificação\\n\\nCada classe tem um foco claro.';$('#solidMode').onchange=update;update()}if(key==='algorithm'){$('#searchBtn').onclick=()=>{
+  const raw=$('#target').value.trim();
+  if(raw===''){ $('#searchResult').textContent='Digite um número inteiro para iniciar a busca.'; return; }
+  const v=Number(raw);
+  if(!Number.isFinite(v) || !Number.isInteger(v)){
+    $('#searchResult').textContent='Entrada inválida. Informe um número inteiro finito.';
+    return;
+  }
+  const a=[3,7,11,16,23,31,42]; let l=0,r=a.length-1,log=[],found=false;
+  while(l<=r){
+    const m=Math.floor((l+r)/2);
+    log.push(`Intervalo [${l}, ${r}], meio = ${a[m]}`);
+    if(a[m]===v){ log.push(`Encontrado na posição ${m}.`); found=true; break; }
+    if(a[m]<v) l=m+1; else r=m-1;
+  }
+  if(!found) log.push(`Valor ${v} não encontrado na lista.`);
+  $('#searchResult').textContent=log.join('\\n');
+}}}
+$$('[data-lesson]').forEach(b=>b.onclick=()=>renderLesson(b.dataset.lesson));renderLesson('solid');
+const samples={
+javascript:`// Uma função simples + array
+const produtos = [
+  { nome: "Teclado", preco: 120 },
+  { nome: "Mouse", preco: 80 },
+  { nome: "Monitor", preco: 900 }
+];
+const total = produtos.reduce((soma, item) => soma + item.preco, 0);
+console.log("Produtos:", produtos.length);
+console.log("Total: R$ " + total.toFixed(2));
+console.log("Mais caro:", produtos.find(p => p.preco === Math.max(...produtos.map(x => x.preco))).nome);`,
+python:`# Exemplo didático — execute em um interpretador Python
+produtos = [
+    {"nome": "Teclado", "preco": 120},
+    {"nome": "Mouse", "preco": 80},
+]
+total = sum(item["preco"] for item in produtos)
+print(f"Total: R$ {total:.2f}")`,
+typescript:`type Produto = { nome: string; preco: number };
+
+const produtos: Produto[] = [
+  { nome: "Teclado", preco: 120 },
+  { nome: "Mouse", preco: 80 }
+];
+
+const total = produtos.reduce((s, p) => s + p.preco, 0);
+console.log(total);`,
+java:`import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    List<Integer> valores = Arrays.asList(10, 20, 30);
+    int total = valores.stream().mapToInt(i -> i).sum();
+    System.out.println("Total: " + total);
+  }
+}`,
+cpp:`#include <iostream>
+#include <vector>
+#include <numeric>
+int main() {
+  std::vector<int> valores{10, 20, 30};
+  int total = std::accumulate(valores.begin(), valores.end(), 0);
+  std::cout << "Total: " << total << "\\n";
+}`,
+sql:`CREATE TABLE produtos (
+  id INTEGER PRIMARY KEY,
+  nome VARCHAR(80),
+  preco DECIMAL(10,2)
+);
+
+SELECT nome, preco
+FROM produtos
+WHERE preco > 100
+ORDER BY preco DESC;`
+};
+let currentLang='javascript';const ext={javascript:'js',python:'py',typescript:'ts',java:'java',cpp:'cpp',sql:'sql'};
+Object.keys(samples).forEach(lang=>{const b=document.createElement('button');b.className='tab';b.textContent=lang.toUpperCase();b.dataset.lang=lang;b.onclick=()=>loadSample(lang);$('#languages').append(b)});
+function loadSample(lang){currentLang=lang;$('#code').value=samples[lang];$('#fileName').textContent='main.'+ext[lang];$('#editorTitle').textContent='main.'+ext[lang];$$('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));$('#output').textContent=lang==='javascript'?'JavaScript pronto. Clique em Executar.':`Exemplo ${lang.toUpperCase()} carregado.\\n\\nEste arquivo não inclui runtime/compilador para essa linguagem. Use o ambiente correspondente para executar o código.`}
+loadSample('javascript');
+let activePlaygroundRun = null;
+function formatPlaygroundValue(value){
+  if(value instanceof Error) return `${value.name}: ${value.message}`;
+  if(typeof value === 'string') return value;
+  if(typeof value === 'undefined') return 'undefined';
+  if(typeof value === 'bigint') return `${value}n`;
+  try {
+    const seen = new WeakSet();
+    const serialized = JSON.stringify(value, (key, item)=>{
+      if(typeof item === 'bigint') return `${item}n`;
+      if(item && typeof item === 'object'){
+        if(seen.has(item)) return '[Circular]';
+        seen.add(item);
+      }
+      return item;
+    });
+    return serialized === undefined ? String(value) : serialized;
+  } catch (_) {
+    try { return String(value); } catch (_) { return '[Valor não serializável]'; }
+  }
+}
+$('#runCode').onclick=()=>{
+  if(currentLang!=='javascript'){toast('Este exemplo é apenas material de estudo; não há runtime para essa linguagem.');return;}
+  if(activePlaygroundRun){
+    activePlaygroundRun.cleanup();
+    activePlaygroundRun=null;
+  }
+  const code=$('#code').value;
+  const token=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+  const frame=document.createElement('iframe');
+  frame.setAttribute('sandbox','allow-scripts');
+  frame.setAttribute('title','Ambiente isolado de execução JavaScript');
+  frame.style.cssText='position:absolute;width:1px;height:1px;left:-10000px;border:0';
+  const escapedCode=JSON.stringify(code).replace(/</g,'\\u003c');
+  const escapedToken=JSON.stringify(token);
+  const srcdoc=`<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; connect-src 'none'; img-src data:; style-src 'unsafe-inline'"></head><body><script>
+  (() => {
+    const runToken=${escapedToken};
+    const userCode=${escapedCode};
+    const workerSource = [
+      "const blocked = () => Promise.reject(new Error('Recurso de rede bloqueado neste playground.'));",
+      "try { self.fetch = blocked; } catch (_) {}",
+      "try { self.importScripts = () => { throw new Error('importScripts não está disponível.'); }; } catch (_) {}",
+      "try { self.WebSocket = undefined; self.EventSource = undefined; } catch (_) {}",
+      "const logs=[];",
+      "const safe=(...args)=>{ try { logs.push(args.map(v=>{ if(v instanceof Error) return v.name+': '+v.message; if(typeof v==='string') return v; if(typeof v==='undefined') return 'undefined'; if(typeof v==='bigint') return String(v)+'n'; try { const seen=new WeakSet(); const out=JSON.stringify(v,(k,x)=>{ if(typeof x==='bigint') return String(x)+'n'; if(x&&typeof x==='object'){ if(seen.has(x)) return '[Circular]'; seen.add(x); } return x; }); return out===undefined?String(v):out; } catch(e){ try{return String(v)}catch(_){return '[Valor não serializável]'} } }).join(' ')); } catch(e) { logs.push('Falha ao registrar saída: '+e.message); } };",
+      "console.log=(...a)=>safe(...a); console.info=(...a)=>safe(...a); console.warn=(...a)=>safe('AVISO:',...a); console.error=(...a)=>safe('ERRO:',...a);",
+      "try { (new Function(" + JSON.stringify(userCode) + "))(); postMessage({logs}); }",
+      "catch(e) { postMessage({logs,error:(e&&e.name?e.name+': ':'')+(e&&e.message?e.message:String(e))}); }"
+    ].join("\\n");
+    const blob=new Blob([workerSource],{type:'text/javascript'});
+    const workerUrl=URL.createObjectURL(blob);
+    let worker;
+    try {
+      worker=new Worker(workerUrl);
+      worker.onmessage=e=>parent.postMessage({kind:'devlab-output',token:runToken,logs:e.data.logs||[],error:e.data.error||null},'*');
+      worker.onerror=e=>parent.postMessage({kind:'devlab-output',token:runToken,logs:[],error:e.message||'Falha no worker'},'*');
+      worker.postMessage('start');
+    } catch(e) {
+      parent.postMessage({kind:'devlab-output',token:runToken,logs:[],error:'Não foi possível iniciar o ambiente isolado: '+e.message},'*');
+    }
+    addEventListener('pagehide',()=>{ if(worker) worker.terminate(); URL.revokeObjectURL(workerUrl); });
+  })();
+  <\\/script></body></html>`;
+  frame.srcdoc=srcdoc;
+  document.body.append(frame);
+  $('#output').textContent='Executando JavaScript em ambiente isolado…';
+  let finished=false;
+  const cleanup=()=>{
+    if(finished)return;
+    finished=true;
+    window.removeEventListener('message',handler);
+    clearTimeout(timeoutId);
+    frame.remove();
+  };
+  const handler=e=>{
+    if(e.source!==frame.contentWindow || e.data?.kind!=='devlab-output' || e.data?.token!==token)return;
+    const logs=Array.isArray(e.data.logs)?e.data.logs:[];
+    $('#output').textContent=[...logs,e.data.error?'Erro: '+e.data.error:null].filter(Boolean).join('\\n') || '(sem saída no console)';
+    cleanup();
+    activePlaygroundRun=null;
+  };
+  window.addEventListener('message',handler);
+  const timeoutId=setTimeout(()=>{
+    if(finished)return;
+    $('#output').textContent='Tempo limite excedido (2,5 s). A execução foi encerrada. Verifique loops infinitos ou operações demoradas.';
+    cleanup();
+    activePlaygroundRun=null;
+  },2500);
+  activePlaygroundRun={cleanup};
+};
+$('#resetCode').onclick=()=>loadSample(currentLang);$('#clearOutput').onclick=()=>$('#output').textContent='';$('#copyCode').onclick=async()=>{try{await navigator.clipboard.writeText($('#code').value);toast('Código copiado.')}catch(e){toast('Não foi possível acessar a área de transferência.')}};
+function updateResponsive(){const w=Number($('#widthRange').value);$('#widthLabel').textContent=w+' px';$('#widthProgress').style.width=((w-320)/880*100)+'%';$('#deviceFrame').style.width=`min(100%,${w}px)`;const mobile=w<600,tablet=w>=600&&w<900;$('#previewGrid').style.gridTemplateColumns=mobile?'1fr':tablet?'repeat(2,minmax(0,1fr))':'repeat(3,minmax(0,1fr))';$('#previewNav').textContent=mobile?'☰ Menu':tablet?'Início　 Produtos　 ☰':'Início　 Produtos　 Sobre　 Conta';$('#breakTitle').textContent=mobile?'Celular · 1 coluna':tablet?'Tablet · 2 colunas':'Desktop · 3 colunas';$('#breakText').textContent=mobile?'A navegação vira um menu compacto e os cards ficam empilhados para facilitar a leitura e o toque.':tablet?'O espaço intermediário permite duas colunas e uma navegação mais enxuta.':'Em telas largas, os cards ficam lado a lado e a navegação aparece completa.'}$('#widthRange').oninput=updateResponsive;updateResponsive();
+const boot=[['Power / Reset','Ao pressionar o botão, a placa-mãe energiza os componentes. A CPU sai do estado de reset e começa a buscar instruções no ponto de entrada definido pela plataforma.'],['Firmware (BIOS / UEFI)','O firmware inicializa hardware essencial e configura recursos básicos para permitir o processo de boot.'],['POST e detecção','São verificadas condições essenciais e dispositivos disponíveis. Falhas podem gerar códigos sonoros, LEDs ou mensagens.'],['Boot Manager','O firmware consulta a ordem de inicialização e seleciona uma entrada, como um disco ou dispositivo USB. Em UEFI, entradas podem apontar para aplicações EFI.'],['Bootloader','O carregador localiza o kernel e arquivos necessários, prepara parâmetros e pode oferecer um menu de sistemas.'],['Kernel e serviços','O kernel assume o controle, inicializa drivers e gerencia memória, processos e dispositivos. Serviços e interface são carregados.']];
+let bootIndex=0,bootShowAll=false;
+function renderBoot(){
+  $('#bootSteps').innerHTML=boot.map((s,i)=>`<div class="step" style="${!bootShowAll&&i!==bootIndex?'opacity:.35;filter:saturate(.4)':''}" aria-current="${!bootShowAll&&i===bootIndex?'step':'false'}"><b>0${i+1}</b><div><strong>${s[0]}</strong><p>${s[1]}</p></div></div>`).join('');
+  $('#bootDetail').textContent=bootShowAll?'Fluxo completo exibido. A sequência exata pode variar conforme o firmware, sistema operacional e configuração do equipamento.':boot[bootIndex][1];
+  $('#bootPrev').disabled=bootIndex===0;$('#bootNext').disabled=bootIndex===boot.length-1;
+  $('#bootAll').textContent=bootShowAll?'Mostrar etapa atual':'Mostrar todas';
+}
+$('#bootPrev').onclick=()=>{bootShowAll=false;bootIndex=Math.max(0,bootIndex-1);renderBoot()};
+$('#bootNext').onclick=()=>{bootShowAll=false;bootIndex=Math.min(boot.length-1,bootIndex+1);renderBoot()};
+$('#bootAll').onclick=()=>{bootShowAll=!bootShowAll;renderBoot()};
+renderBoot();
+function activation(){const x=Number($('#inputX').value),type=$('#activation').value;let y,desc;if(type==='sigmoid'){y=1/(1+Math.exp(-x));desc='Sigmoid comprime qualquer valor para o intervalo entre 0 e 1.'}else if(type==='relu'){y=Math.max(0,x);desc='ReLU retorna zero para entradas negativas e mantém entradas positivas.'}else{y=Math.tanh(x);desc='Tanh retorna valores entre -1 e 1 e é centrada em zero.'}$('#inputLabel').textContent=x.toFixed(1);$('#activationResult').textContent=`${type}( ${x.toFixed(1)} ) = ${y.toFixed(4)}`;$('#activationExplain').textContent=desc}$('#inputX').oninput=activation;$('#activation').onchange=activation;activation();
+function training(){const n=Number($('#epochs').value),loss=Math.exp(-n/20);$('#epochLabel').textContent=n;$('#trainResult').textContent=`Erro inicial: 1.000 → erro estimado: ${loss.toFixed(3)} após ${n} época(s)`;$('#lossBar').style.width=((1-loss)*100)+'%'}$('#epochs').oninput=training;training();
+</script>
+</body>
+</html>
